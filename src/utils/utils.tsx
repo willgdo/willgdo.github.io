@@ -65,6 +65,16 @@ type ExperienceProps = {
 
 export const experience: ExperienceProps[] = [
   {
+    name: "GFT Technologies @Deutsche Bank",
+    urlLogo: "./assets/gft_technologies_logo.jpg",
+    role: "Desenvolvedor Front-End II",
+    period: "Nov/2026 - Atual",
+    location: "São Paulo",
+    type: "Remoto",
+    description:
+      "lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  },
+  {
     name: "Globant @McKinsey & Company",
     urlLogo: "./assets/globant_logo.jpeg",
     role: "Senior Web UI Developer",
