@@ -25,16 +25,22 @@ const heroCopy = {
 };
 
 const stackItems = [
-  "HTML5",
-  "CSS3",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Redux",
-  "Next.js",
-  "Playwright",
-  "Jest",
+  // { id: "html5", label: "HTML5" },
+  // { id: "css3", label: "CSS3" },
+  // { id: "javascript", label: "JavaScript" },
+  { id: "typescript", label: "TypeScript" },
+  { id: "react", label: "React" },
+  { id: "redux", label: "Redux" },
+  { id: "nextjs", label: "Next.js" },
+  { id: "nodejs", label: "Node.js" },
+  { id: "playwright", label: "Playwright" },
+  { id: "jest", label: "Jest" },
 ];
+
+const getStackIconUrl = (stack: string) =>
+  stack === "jest"
+    ? `https://raw.githubusercontent.com/devicons/devicon/master/icons/${stack}/${stack}-plain.svg`
+    : `https://raw.githubusercontent.com/devicons/devicon/master/icons/${stack}/${stack}-original.svg`;
 
 export function Hero({ onOpenPanel }: HeroProps) {
   const { language } = useLanguage();
@@ -51,7 +57,7 @@ export function Hero({ onOpenPanel }: HeroProps) {
       <div className="hero-content">
         <div className="hero-avatar-wrapper">
           <img
-            src="/assets/profile.jpg"
+            src="/assets/foto_perfil.jpeg"
             alt="Willian Oliveira"
             className="hero-avatar"
           />
@@ -62,10 +68,15 @@ export function Hero({ onOpenPanel }: HeroProps) {
         <p className="hero-bio">{t.bio}</p>
 
         <div className="hero-stack">
-          {stackItems.map((item) => (
-            <span key={item} className="hero-stack-pill">
-              {item}
-            </span>
+          {stackItems.map(({ id, label }) => (
+            <div key={id} className="hero-stack-item" title={label}>
+              <img
+                src={getStackIconUrl(id)}
+                alt={label}
+                className={"hero-stack-icon"}
+                loading="lazy"
+              />
+            </div>
           ))}
         </div>
       </div>
