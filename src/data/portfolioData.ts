@@ -171,6 +171,7 @@ export const experienceList: ExperienceItem[] = [
   {
     id: "gft",
     company: "GFT Technologies @Deutsche Bank",
+    logo: "/assets/gft_logo.jpg",
     role: { pt: "Desenvolvedor Front-End II", en: "Front-End Developer II" },
     period: { pt: "Nov/2026 - Atual", en: "Nov/2026 - Present" },
     location: "São Paulo",
@@ -183,6 +184,7 @@ export const experienceList: ExperienceItem[] = [
   {
     id: "globant",
     company: "Globant @McKinsey & Company",
+    logo: "/assets/globant_logo.jpeg",
     role: { pt: "Senior Web UI Developer", en: "Senior Web UI Developer" },
     period: { pt: "Período anterior", en: "Previous role" },
     location: "São Paulo",
@@ -195,6 +197,7 @@ export const experienceList: ExperienceItem[] = [
   {
     id: "visto",
     company: "Visto Tecnologia",
+    logo: "/assets/visto_logo.jpeg",
     role: { pt: "Senior Software Developer", en: "Senior Software Developer" },
     period: { pt: "Período anterior", en: "Previous role" },
     location: "São Paulo",

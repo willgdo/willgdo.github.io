@@ -37,9 +37,19 @@ export function Experience() {
                   onClick={() => toggleItem(item.id)}
                   aria-expanded={isOpen}
                 >
-                  <div className="timeline-header-info">
-                    <h3 className="timeline-company">{item.company}</h3>
-                    <p className="timeline-role">{item.role[language]}</p>
+                  <div className="timeline-company-wrapper">
+                    {item.logo && (
+                      <img
+                        src={item.logo}
+                        alt={`Logo ${item.company}`}
+                        className="timeline-logo"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="timeline-header-info">
+                      <h3 className="timeline-company">{item.company}</h3>
+                      <p className="timeline-role">{item.role[language]}</p>
+                    </div>
                   </div>
                   <span className="timeline-chevron" aria-hidden="true">
                     {isOpen ? "▲" : "▼"}
