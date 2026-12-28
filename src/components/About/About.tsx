@@ -1,98 +1,59 @@
+import { useLanguage } from "../../context/LanguageContext";
+import { uiText, skillGroups } from "../../data/portfolioData";
 import "./About.css";
 
-interface AboutProps {
-  title?: string;
-}
+export function About() {
+  const { language } = useLanguage();
+  const t = uiText.about;
 
-interface SkillCategory {
-  category: string;
-  items: string[];
-}
-
-const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    category: "Frontend",
-    items: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Microfrontends",
-      "Design Systems",
-      "Web Performance",
-    ],
-  },
-  {
-    category: "Backend",
-    items: ["Node.js", "Python"],
-  },
-  {
-    category: "Testing & Observability",
-    items: ["Jest", "Playwright", "DataDog", "Dynatrace", "Grafana"],
-  },
-  {
-    category: "DevOps & Tooling",
-    items: ["Git", "Vite", "CI/CD Pipelines"],
-  },
-];
-
-export default function About({ title = "Sobre" }: AboutProps) {
   return (
-    <article className="about-section">
+    <section className="about-section">
       <header className="section-header">
-        <h3 className="section-title">{title}</h3>
-        <span className="section-greeting">Hello, my friend! 👋</span>
+        <h2 className="section-title">{t.title[language]}</h2>
+        <p className="section-greeting">{t.greeting[language]} 👋</p>
       </header>
 
-      <div className="about-bio">
-        <p>
-          Eu sou <strong>Willian</strong> (mas pode me chamar de{" "}
-          <strong>Will</strong>). Tenho 31 anos, moro em São Paulo, sou casado e
-          pai de um mini adolescente de 4 anos! Além da tecnologia, outra grande
-          paixão que tenho é a aviação! Em 2022, realizei meu grande sonho e
-          tirei minha licença de piloto.
-        </p>
+      <div className="about-bento">
+        <div className="bento-card about-bio-card">
+          {t.paragraphs[language].map((text, index) => (
+            <p key={index} className="about-paragraph">
+              {text}
+            </p>
+          ))}
+        </div>
 
-        <p>
-          Desde sempre fui fascinado por tecnologia e sabia que essa era a área
-          que queria seguir. Hoje, com quase uma década de experiência como
-          desenvolvedor, tenho certeza de que fiz a melhor escolha! Ao longo da
-          minha trajetória, venho atuando principalmente como desenvolvedor
-          front-end, com foco em ReactJS, TypeScript, Microfrontends e
-          Arquitetura de UI, sempre explorando novas soluções e aberto a novos
-          desafios!
-        </p>
-
-        <p>
-          Sou uma pessoa curiosa, que adora aprender e experimentar novas
-          tecnologias. Também me considero altamente adaptável a diferentes
-          projetos e equipes.
-        </p>
+        <aside className="bento-card about-facts-card">
+          <h3 className="bento-label">{t.factsTitle[language]}</h3>
+          <ul className="facts-list">
+            {t.facts.map((fact) => (
+              <li key={fact.label.en} className="fact-item">
+                <span className="fact-label">{fact.label[language]}</span>
+                <span className="fact-value">{fact.value[language]}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
 
-      <div className="skills-container">
-        <h4 className="skills-heading">Tecnologias & Ferramentas</h4>
+      <div className="skills-block">
+        <h3 className="subsection-label">{t.skillsTitle[language]}</h3>
         <div className="skills-grid">
-          {SKILL_CATEGORIES.map(({ category, items }) => (
-            <div key={category} className="skill-card">
-              <span className="skill-card-title">{category}</span>
-              <ul className="skill-pill-list">
-                {items.map((item) => (
-                  <li key={item} className="skill-pill">
+          {skillGroups.map((group) => (
+            <div key={group.title.en} className="bento-card skill-card">
+              <h4 className="skill-group-title">{group.title[language]}</h4>
+              <div className="skill-tags">
+                {group.items.map((item) => (
+                  <span key={item} className="skill-tag">
                     {item}
-                  </li>
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      <footer className="about-cta">
-        <p>
-          Se quiser saber algo mais, conversar sobre arquitetura web ou novos
-          desafiosfique à vontade para entrar em contato!
-        </p>
-      </footer>
-    </article>
+      <div className="about-cta">{t.cta[language]}</div>
+    </section>
   );
 }

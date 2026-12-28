@@ -1,98 +1,79 @@
 import { useState } from "react";
-import { experience } from "../../utils/utils";
-import styles from "./Experience.module.css";
+import { useLanguage } from "../../context/LanguageContext";
+import { uiText, experienceList } from "../../data/portfolioData";
+import "./Experience.css";
 
-interface ExperienceItem {
-  name: string;
-  urlLogo: string;
-  role: string;
-  period: string;
-  location: string;
-  type: string;
-  description?: string;
-}
+export function Experience() {
+  const { language } = useLanguage();
+  const t = uiText.experience;
+  const [expandedId, setExpandedId] = useState<string | null>(
+    experienceList[0]?.id ?? null,
+  );
 
-export default function Experience() {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-
-  const toggleExpand = (index: number) => {
-    setExpandedIndex((prev) => (prev === index ? null : index));
+  const toggleItem = (id: string) => {
+    setExpandedId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <article className={styles.experienceSection}>
-      <header className={styles.header}>
-        <h3 className={styles.title}>Experiência Profissional</h3>
-        <p className={styles.subtitle}>
-          Minhas experiências profissionais, destacando cargos, empresas e
-          períodos de atuação.
-        </p>
+    <section className="experience-section">
+      <header className="section-header">
+        <h2 className="section-title">{t.title[language]}</h2>
+        <p className="section-subtitle">{t.subtitle[language]}</p>
       </header>
 
-      <div className={styles.accordionList}>
-        {(experience as ExperienceItem[]).map((item, index) => {
-          const isExpanded = expandedIndex === index;
-
+      <div className="timeline">
+        {experienceList.map((item) => {
+          const isOpen = expandedId === item.id;
           return (
-            <div
-              key={`${item.name}-${item.role}-${item.period}`}
-              className={`${styles.accordionItem} ${isExpanded ? styles.isOpen : ""}`}
+            <article
+              key={item.id}
+              className={`timeline-item ${isOpen ? "open" : ""}`}
             >
-              {/* Gatilho Clicável: APENAS Logo, Nome da Empresa, Cargo e Chevron */}
-              <button
-                type="button"
-                className={styles.accordionTrigger}
-                onClick={() => toggleExpand(index)}
-                aria-expanded={isExpanded}
-              >
-                <div className={styles.companySummary}>
-                  <div className={styles.logoWrapper}>
-                    <img
-                      src={item.urlLogo}
-                      alt={`Logo ${item.name}`}
-                      className={styles.logo}
-                      loading="lazy"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLElement).style.display = "none";
-                      }}
-                    />
+              <div className="timeline-marker" aria-hidden="true" />
+              <div className="timeline-card">
+                <button
+                  type="button"
+                  className="timeline-trigger"
+                  onClick={() => toggleItem(item.id)}
+                  aria-expanded={isOpen}
+                >
+                  <div className="timeline-company-wrapper">
+                    {item.logo && (
+                      <img
+                        src={item.logo}
+                        alt={`Logo ${item.company}`}
+                        className="timeline-logo"
+                        loading="lazy"
+                      />
+                    )}
+                    <div className="timeline-header-info">
+                      <h3 className="timeline-company">{item.company}</h3>
+                      <p className="timeline-role">{item.role[language]}</p>
+                    </div>
                   </div>
+                  <span className="timeline-chevron" aria-hidden="true">
+                    {isOpen ? "▲" : "▼"}
+                  </span>
+                </button>
 
-                  <div className={styles.identity}>
-                    <h4 className={styles.companyName}>{item.name}</h4>
-                    <span className={styles.roleTitle}>{item.role}</span>
-                  </div>
-                </div>
-
-                <div className={styles.actionBlock}>
-                  <span
-                    className={`${styles.chevron} ${isExpanded ? styles.chevronRotated : ""}`}
-                    aria-hidden="true"
-                  >
-                    ▾
+                <div className="timeline-meta">
+                  <span className="meta-pill">📅 {item.period[language]}</span>
+                  <span className="meta-pill">📍 {item.location}</span>
+                  <span className="meta-pill accent">
+                    {item.workModel[language]}
                   </span>
                 </div>
-              </button>
 
-              {isExpanded && (
-                <div className={styles.accordionContent}>
-                  <div className={styles.metaRow}>
-                    <span className={styles.periodBadge}>🗓 {item.period}</span>
-                    <span className={styles.locationBadge}>
-                      📍 {item.location}
-                    </span>
-                    <span className={styles.typeBadge}>{item.type}</span>
-                  </div>
-
-                  {item.description && (
-                    <p className={styles.descriptionText}>{item.description}</p>
-                  )}
-                </div>
-              )}
-            </div>
+                {isOpen && (
+                  <p className="timeline-description">
+                    {item.description[language]}
+                  </p>
+                )}
+              </div>
+            </article>
           );
         })}
       </div>
-    </article>
+    </section>
   );
 }

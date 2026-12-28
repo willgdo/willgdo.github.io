@@ -1,86 +1,54 @@
-import { useState } from "react";
-import { social } from "../../utils/utils";
-import styles from "./Contact.module.css";
+import { useLanguage } from "../../context/LanguageContext";
+import { uiText, contactLinks } from "../../data/portfolioData";
+import "./Contact.css";
 
-// Mapeamento amigável para exibição limpa em vez de URL pura
-const PLATFORM_LABELS: Record<string, { label: string; handle: string }> = {
-  linkedin: { label: "LinkedIn", handle: "/in/willoliveira737" },
-  github: { label: "GitHub", handle: "@willgdo" },
-  email: { label: "E-mail", handle: "willian.oliveira737@gmail.com" },
-  instagram: { label: "Codepen", handle: "@willgdo" },
+const iconMap: Record<string, string> = {
+  whatsapp: "/icons/whatsapp.png",
+  linkedin: "/icons/linkedin.png",
+  github: "/icons/github.png",
+  codepen: "/icons/codepen.png",
 };
 
-export default function Contact() {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  const handleCopy = (key: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
-  };
+export function Contact() {
+  const { language } = useLanguage();
+  const t = uiText.contact;
 
   return (
-    <article className={styles.contactSection}>
-      <header className={styles.header}>
-        <h3 className={styles.title}>Vamos conversar?</h3>
-        <p className={styles.subtitle}>
-          Sinta-se à vontade para me chamar para uma oportunidades ou apenas
-          trocar uma ideia sobre arquitetura e código.
-        </p>
+    <section className="contact-section">
+      <header className="section-header">
+        <h2 className="section-title">{t.title[language]}</h2>
+        <p className="section-subtitle">{t.subtitle[language]}</p>
       </header>
 
-      <div className={styles.grid}>
-        {social.map(({ name, url }) => {
-          const platform = PLATFORM_LABELS[name.toLowerCase()] || {
-            label: name,
-            handle: url.replace(/^https?:\/\/(www\.)?/, ""),
-          };
-          const isEmail =
-            url.startsWith("mailto:") || name.toLowerCase() === "email";
-          const rawValue = isEmail ? url.replace("mailto:", "") : url;
-
-          return (
-            <div key={name} className={styles.card}>
-              <a
-                href={url}
-                target={isEmail ? "_self" : "_blank"}
-                rel={isEmail ? undefined : "noopener noreferrer"}
-                className={styles.cardLink}
-                aria-label={`Acessar ${platform.label}`}
-              >
-                <div className={styles.iconWrapper}>
-                  <img
-                    src={`./icons/${name}.png`}
-                    alt=""
-                    className={styles.icon}
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className={styles.info}>
-                  <span className={styles.platformName}>{platform.label}</span>
-                  <span className={styles.handle}>{platform.handle}</span>
-                </div>
-
-                <span className={styles.arrowIndicator} aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-
-              {isEmail && (
-                <button
-                  type="button"
-                  onClick={() => handleCopy(name, rawValue)}
-                  className={styles.copyBtn}
-                  title="Copiar e-mail"
-                >
-                  {copiedKey === name ? "Copiado!" : "Copiar"}
-                </button>
-              )}
+      <div className="contact-grid">
+        {contactLinks.map((link) => (
+          <a
+            key={link.id}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-card"
+          >
+            <div className="contact-main">
+              <div className="contact-icon-wrapper">
+                <img
+                  src={iconMap[link.icon]}
+                  alt={`Ícone ${link.label}`}
+                  className="contact-icon"
+                  loading="lazy"
+                />
+              </div>
+              <div className="contact-info">
+                <span className="contact-label">{link.label}</span>
+                <span className="contact-handle">{link.handle}</span>
+              </div>
             </div>
-          );
-        })}
+            <span className="contact-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        ))}
       </div>
-    </article>
+    </section>
   );
 }
