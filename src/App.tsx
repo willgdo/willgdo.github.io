@@ -1,90 +1,51 @@
 import { useState } from "react";
-import Hero from "./components/Hero.tsx";
-import Perfil from "./components/Perfil.tsx";
-import About from "./components/About.tsx";
-import Education from "./components/Education.js";
-import Experience from "./components/Experience.js";
-import Contact from "./components/Contact.js";
-import { topics } from "./utils/utils.js";
+import { Hero } from "./components/Hero/Hero";
+import { TopNav } from "./components/common/TopNav/TopNav";
+import { About } from "./components/About/About";
+import { Contact } from "./components/Contact/Contact";
+import { Education } from "./components/Education/Education";
+import { Experience } from "./components/Experience/Experience";
+import type { TabId } from "./types/portfolio";
+import "./App.css";
 
 function App() {
-  const [isMinimized, setIsMinimized] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [sectionTitle, setSectionTitle] = useState("Início");
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabId>("about");
 
-  const openMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const showSection = (sectionTitle: string) => {
-    setSectionTitle(sectionTitle);
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const minimizeHome = () => {
-    setIsMinimized(true);
+  const renderSection = () => {
+    switch (activeTab) {
+      case "about":
+        return <About />;
+      case "education":
+        return <Education />;
+      case "experience":
+        return <Experience />;
+      case "contact":
+        return <Contact />;
+    }
   };
 
   return (
-    <div className="container">
-      {sectionTitle === "Início" && (
-        <>
-          <Hero isMinimized={isMinimized} />
-          <Perfil isMinimized={isMinimized} />
-        </>
-      )}
+    <main className="app-shell">
+      <Hero onOpenPanel={() => setIsPanelOpen(true)} />
 
-      {sectionTitle === "Sobre" && (
-        <section>
-          <About title={sectionTitle} />
-        </section>
-      )}
+      <div
+        className={`panel-overlay ${isPanelOpen ? "open" : ""}`}
+        aria-hidden={!isPanelOpen}
+      >
+        <TopNav
+          activeTab={activeTab}
+          onSelectTab={setActiveTab}
+          onClosePanel={() => setIsPanelOpen(false)}
+        />
 
-      {sectionTitle === "Formação" && (
-        <section>
-          <Education title={sectionTitle} />
-        </section>
-      )}
-
-      {sectionTitle === "Experiência" && (
-        <section>
-          <Experience title={sectionTitle} />
-        </section>
-      )}
-
-      {sectionTitle === "Contato" && (
-        <section>
-          <Contact title={sectionTitle} />
-        </section>
-      )}
-
-      {/* Botão para minimizar home e mostrar menus das seções (web)) */}
-      <img
-        id="btn-chevron"
-        onClick={minimizeHome}
-        className={isMinimized ? "hidden" : ""}
-        src="./icons/chevron-double.png"
-      />
-
-      {/* Botão para abrir menu das seções (mobile) */}
-      <div className="menu-mobile-icon" onClick={openMenu}>
-        ☰
+        <div className="panel-content">
+          <div className="panel-inner section-animate" key={activeTab}>
+            {renderSection()}
+          </div>
+        </div>
       </div>
-
-      {/* Menu (mobile) */}
-      <nav className={isMenuOpen ? "menu-mobile menu-open" : "menu-mobile"}>
-        <ul>
-          <li onClick={() => showSection("Início")}>Início</li>
-          {topics.map((topic) => {
-            return (
-              <li key={topic} onClick={() => showSection(topic)}>
-                {topic}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </div>
+    </main>
   );
 }
 
