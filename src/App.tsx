@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Hero } from "./components/Hero/Hero";
 import { TopNav } from "./components/common/TopNav/TopNav";
 import { About } from "./components/About/About";
+import { Contact } from "./components/Contact/Contact";
 import { Education } from "./components/Education/Education";
 import { Experience } from "./components/Experience/Experience";
-import { Contact } from "./components/Contact/Contact";
 import type { TabId } from "./types/portfolio";
 import "./App.css";
 
